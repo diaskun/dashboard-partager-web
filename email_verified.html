@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Valid&eacute; - Dashboard Partager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at center, #0d1b2a 0%, #080f18 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        /* Background decorative glow elements */
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.3) 0%, rgba(79, 70, 229, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(40px);
+        }
+        .glow-1 {
+            top: 20%;
+            left: 20%;
+        }
+        .glow-2 {
+            bottom: 20%;
+            right: 20%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, rgba(6, 182, 212, 0) 70%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Success Animation */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            position: relative;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+        }
+
+        .success-checkmark svg {
+            width: 40px;
+            height: 40px;
+            stroke: #10b981;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawCheck 0.6s ease-out 0.6s forwards;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            border: none;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+            background: linear-gradient(135deg, #5a52e6 0%, #4f8cf7 100%);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="card">
+        <div class="success-checkmark">
+            <svg viewBox="0 0 52 52">
+                <path d="M14 27 l10 10 l18 -18"/>
+            </svg>
+        </div>
+        
+        <h1>Email Valid&eacute; !</h1>
+        <p>Votre adresse e-mail a &eacute;t&eacute; confirm&eacute;e avec succ&egrave;s. Votre compte est maintenant activ&eacute; et pr&ecirc;t &agrave; &ecirc;tre utilis&eacute;.</p>
+        
+        <div class="divider"></div>
+        
+        <a href="intent://#Intent;scheme=dashboardpartager;package=com.dashboardpartager.myapp;end" class="btn">Retourner sur l'application</a>
+    </div>
+
+    <script>
+        // Optional fallback: If they are on mobile and custom scheme fails, they can just close the browser.
+        // The Deep Link scheme can also be a simple link.
+        // We read hash fragments just to be sure it was a signup confirmation
+        const hash = window.location.hash;
+        if (hash && hash.includes('error=')) {
+            // If there's an error in the validation process, update the UI
+            const errorMsg = new URLSearchParams(hash.replace('#', '?')).get('error_description') || 'Une erreur est survenue lors de la validation.';
+            document.querySelector('h1').textContent = 'Erreur de Validation';
+            document.querySelector('h1').style.background = 'linear-gradient(135deg, #f87171 0%, #ef4444 100%)';
+            document.querySelector('h1').style.webkitBackgroundClip = 'text';
+            document.querySelector('h1').style.webkitTextFillColor = 'transparent';
+            document.querySelector('p').textContent = decodeURIComponent(errorMsg.replace(/\+/g, ' '));
+            document.querySelector('.success-checkmark').style.background = 'rgba(239, 68, 68, 0.1)';
+            document.querySelector('.success-checkmark').style.borderColor = 'rgba(239, 68, 68, 0.3)';
+            document.querySelector('.success-checkmark svg').innerHTML = '<path d="M16 16 L36 36 M36 16 L16 36"/>';
+            document.querySelector('.success-checkmark svg').style.stroke = '#ef4444';
+        }
+    </script>
+</body>
+</html>
